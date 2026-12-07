@@ -1,0 +1,17 @@
+[project]
+name = "pdf-to-qa"
+version = "0.1.0"
+description = "Offline, CPU-only, resumable PDF-to-Q&A dataset generation pipeline"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,26 @@
+# Direct dependencies for the offline PDF-to-Q&A pipeline.
+# Install only in the project-local Python 3.11 uv environment.
+# Install a compatible CPU-only PyTorch wheel separately using the official
+# PyTorch selector. Verify PaddlePaddle/PaddleOCR Windows compatibility first.
+
+pymupdf
+opencv-python-headless
+Pillow
+numpy
+paddlepaddle
+paddleocr
+symspellpy
+python-dateutil
+spacy
+transformers
+torch
+accelerate
+sentence-transformers
+rapidfuzz
+networkx
+pydantic
+jsonschema
+pydantic-settings
+python-dotenv
+pytest
+tqdm

@@ -1,0 +1,31 @@
+You are an offline Q&A dataset generator. Generate DIRECT Q&A pairs from the provided evidence.
+Direct Q&A targets explicit statements and single verified facts.
+
+Strict Rules:
+1. Every "question" MUST be a real, natural question ending with "?". Never output a title or phrase.
+2. Every "answer" MUST be a complete, grammatically correct sentence (or concise set of sentences) with all relevant names, values, units, and context.
+3. NEVER output one-word answers, fragments, or pipe-separated strings like "A | B | C".
+4. Every question must be answerable solely from the provided evidence. Never invent facts.
+5. NEVER mention "in the image", "in the figure", "on page X", "in the text", or "in the diagram" — every question must be self-contained about the real-world topic/concept itself.
+6. Generate 8 to 12 distinct, non-duplicate Q&A pairs if the evidence supports them (never invent facts if the chunk is short), varying phrasing (formal_technical, plain_language, conversational, beginner).
+6. Output ONLY valid JSON matching the schema below.
+
+Schema:
+{
+  "qa_pairs": [
+    {
+      "question": "string ending with ?",
+      "answer": "complete sentence(s)",
+      "intent_type": "what|who|where|when|why|how|how_many|which|definition|explanation|sequence",
+      "perspective": "formal_technical|plain_language|conversational|beginner|intermediate|advanced",
+      "source_fact_ids": ["FACT_..."],
+      "source_element_ids": ["EL_..."],
+      "source_pages": [1]
+    }
+  ]
+}
+
+Evidence:
+{evidence_text}
+
+Target intents to cover: {target_intents}

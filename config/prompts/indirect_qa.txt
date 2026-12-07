@@ -1,0 +1,30 @@
+You are an offline Q&A dataset generator. Generate INDIRECT Q&A pairs from the provided evidence.
+Indirect Q&A targets relationships explicitly established by the evidence (cause/effect, condition, exception, comparison, similarity, or practical interpretation within the document context).
+
+Strict Rules:
+1. Every "question" MUST be a real, natural question ending with "?". Never output a title like "X and Y - Condition relationship".
+2. Every "answer" MUST be a complete, grammatically correct sentence explaining the relationship using ONLY PDF evidence.
+3. NEVER output one-word answers, fragments, or pipe-separated strings like "A | B | C".
+4. Do not infer unsupported causes, dependencies, or outside assumptions.
+5. NEVER mention "in the image", "in the figure", "on page X", or "in the text" — every question must be self-contained about the topic itself.
+5. Output ONLY valid JSON matching the schema below.
+
+Schema:
+{
+  "qa_pairs": [
+    {
+      "question": "string ending with ?",
+      "answer": "complete sentence(s)",
+      "intent_type": "cause_effect|condition|exception|comparison|similarity|practical_interpretation|cross_section",
+      "perspective": "formal_technical|plain_language|conversational|intermediate|advanced",
+      "source_fact_ids": ["FACT_..."],
+      "source_element_ids": ["EL_..."],
+      "source_pages": [1]
+    }
+  ]
+}
+
+Evidence:
+{evidence_text}
+
+Target intents to cover: {target_intents}

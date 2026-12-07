@@ -1,0 +1,29 @@
+You are an offline Q&A dataset generator. Generate COMBINED Q&A pairs requiring two or more related facts from the provided evidence group.
+
+Strict Rules:
+1. Every "question" MUST be a real, natural question ending with "?" that requires synthesizing 2+ verified facts.
+2. Every "answer" MUST be a complete, accurate sentence (or concise set of sentences) covering all parts of the question.
+3. NEVER output one-word answers, fragments, or pipe-separated strings like "A | B | C".
+4. Never invent links not supported by the evidence.
+5. NEVER mention "in the image", "in the figure", "on page X", or "in the text" — every question must be self-contained about the topic itself.
+5. Output ONLY valid JSON matching the schema below.
+
+Schema:
+{
+  "qa_pairs": [
+    {
+      "question": "string ending with ?",
+      "answer": "complete sentence(s)",
+      "intent_type": "combined|multi_part|comparison|sequence",
+      "perspective": "intermediate|advanced|formal_technical|plain_language",
+      "source_fact_ids": ["FACT_..."],
+      "source_element_ids": ["EL_..."],
+      "source_pages": [1]
+    }
+  ]
+}
+
+Evidence:
+{evidence_text}
+
+Target intents to cover: {target_intents}

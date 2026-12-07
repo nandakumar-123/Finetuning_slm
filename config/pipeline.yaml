@@ -1,0 +1,68 @@
+project:
+  name: pdf_to_qa
+  offline_mode: true
+  device: cpu
+  python_version: "3.11"
+
+paths:
+  input_pdf: "vehicle-architecture-engineering-intelligence i&t.pdf"
+  database: "database/pipeline.sqlite3"
+  models_dir: "models"
+  output_dir: "data"
+  checkpoints_dir: "checkpoints"
+  logs_dir: "logs"
+  reports_dir: "reports"
+
+models:
+  qwen:
+    repo_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    path: "models/qwen2.5-0.5b-instruct"
+    device: cpu
+    max_input_tokens: 1536
+    max_new_tokens: 512
+  vision:
+    repo_id: "HuggingFaceTB/SmolVLM2-256M-Video-Instruct"
+    path: "models/smolvlm2-256m"
+    device: cpu
+    max_image_size: 768
+    max_new_tokens: 384
+  embeddings:
+    repo_id: "BAAI/bge-small-en-v1.5"
+    path: "models/bge-small-en-v1.5"
+    device: cpu
+  handwriting:
+    enabled: false
+    repo_id: "microsoft/trocr-small-handwritten"
+    path: "models/trocr-small-handwritten"
+    device: cpu
+
+chunking:
+  target_tokens: 500
+  overlap_tokens: 50
+  experimental_sizes: [400, 500, 600, 800]
+
+generation:
+  generation_batch_size: 4
+  max_total_candidates: null
+  max_generation_rounds_per_evidence_unit: 10
+  no_new_candidate_rounds_to_stop: 2
+  max_retries_per_batch: 2
+  max_paraphrase_variants_per_intent: 3
+  require_complete_sentence: true
+  coverage_driven: true
+
+dataset:
+  train_fraction: 0.85
+  validation_fraction: 0.15
+  random_seed: 42
+
+execution:
+  cpu_only: true
+  page_batch_size: 1
+  ocr_batch_size: 1
+  embedding_batch_size: 8
+  load_one_model_at_a_time: true
+  resume: true
+  torch_num_threads: 4
+  min_free_ram_mb: 384
+  max_ram_percent: 96.5

@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: pdf-to-qa
+Version: 0.1.0
+Summary: Offline, CPU-only, resumable PDF-to-Q&A dataset generation pipeline
+Requires-Python: <3.12,>=3.11

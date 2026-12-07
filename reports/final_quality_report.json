@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC_10942216993ad55e",
+  "input_pdf_sha256": "ea1228bbcec4921c0e34397ac4b871d566576597dd7c772ecfd1441a0bec9838",
+  "page_count": 68,
+  "elements_extracted": 1191,
+  "chunks_created": 162,
+  "facts_extracted": 129,
+  "qa_candidates_generated": 7992,
+  "approved_qa_total": 7800,
+  "train_count": 6541,
+  "validation_count": 1259,
+  "generated_at": "2026-12-07T06:53:52.939893+00:00"
+}

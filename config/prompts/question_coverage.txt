@@ -1,0 +1,16 @@
+You are an offline Q&A coverage planner. Given the verified evidence and facts below, list the question intents that the evidence genuinely supports.
+Do NOT list intents that cannot be answered from the evidence (such as unsupported 'why' or 'cause' questions).
+
+Output ONLY valid JSON:
+{
+  "supported_intents": [
+    {
+      "intent_type": "string",
+      "description": "string",
+      "required_fact_ids": ["FACT_..."]
+    }
+  ]
+}
+
+Evidence:
+{evidence_text}
